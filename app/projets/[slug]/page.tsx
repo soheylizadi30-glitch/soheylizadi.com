@@ -47,6 +47,17 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </dl>
 
+      {project.highlights && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">Fonctionnalités</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
+            {project.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {(project.github || project.live) && (
         <div className="mt-8 flex gap-4">
           {project.live && (
