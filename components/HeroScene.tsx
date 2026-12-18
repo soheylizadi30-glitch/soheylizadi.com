@@ -27,7 +27,7 @@ const vertexShader = /* glsl */ `
     gl_PointSize = uSize * (8.0 / -mv.z);
 
     // Les points lointains s'effacent
-    vAlpha = smoothstep(38.0, 6.0, -mv.z);
+    vAlpha = 1.0 - smoothstep(6.0, 38.0, -mv.z);
   }
 `;
 
@@ -39,7 +39,7 @@ const fragmentShader = /* glsl */ `
   void main() {
     float r = length(gl_PointCoord - 0.5);
     if (r > 0.5) discard;
-    float a = smoothstep(0.5, 0.1, r) * vAlpha * uOpacity;
+    float a = (1.0 - smoothstep(0.1, 0.5, r)) * vAlpha * uOpacity;
     gl_FragColor = vec4(uColor, a);
   }
 `;
@@ -190,7 +190,7 @@ export default function HeroScene() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-screen [mask-image:linear-gradient(to_bottom,black_50%,transparent)]"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-screen [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
     />
   );
 }
