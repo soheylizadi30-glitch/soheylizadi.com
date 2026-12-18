@@ -2,6 +2,7 @@ import Link from "next/link";
 import { projects } from "@/data/projects";
 import Reveal from "@/components/Reveal";
 import Terminal from "@/components/Terminal";
+import HeroScene from "@/components/HeroScene";
 
 const skills = [
   "HTML",
@@ -38,6 +39,9 @@ export default function Home() {
         <div className="absolute top-20 right-0 h-[420px] w-[420px] rounded-full bg-sky-500/15 blur-[120px] motion-safe:animate-drift-slow" />
         <div className="absolute bottom-10 left-0 h-[360px] w-[360px] rounded-full bg-violet-500/10 blur-[120px] motion-safe:animate-drift-slow" />
       </div>
+
+      {/* Vague de particules 3D */}
+      <HeroScene />
 
       <div className="mx-auto max-w-5xl px-6">
         {/* Présentation */}
