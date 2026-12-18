@@ -8,22 +8,22 @@ export const metadata: Metadata = {
 
 const contacts = [
   {
-    label: "E-mail",
+    label: "e-mail",
     value: "soheylizadi30@gmail.com",
     href: "mailto:soheylizadi30@gmail.com",
   },
   {
-    label: "Téléphone",
+    label: "téléphone",
     value: "06 66 71 64 42",
     href: "tel:+33666716442",
   },
   {
-    label: "LinkedIn",
+    label: "linkedin",
     value: "linkedin.com/in/soheil-izadi",
     href: "https://www.linkedin.com/in/soheil-izadi/",
   },
   {
-    label: "GitHub",
+    label: "github",
     value: "github.com/soheylizadi30-glitch",
     href: "https://github.com/soheylizadi30-glitch",
   },
@@ -31,26 +31,31 @@ const contacts = [
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-24">
-      <h1 className="text-4xl font-bold">Contact</h1>
-      <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
+    <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <p className="font-mono text-sm text-accent">
+        06 <span className="text-muted">— Contact</span>
+      </p>
+      <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+        Travaillons ensemble
+      </h1>
+      <p className="mt-6 text-lg text-muted">
         Je recherche une alternance en développement full stack. Une
-        opportunité, une question ? N’hésitez pas à me contacter.
+        opportunité, une question&nbsp;? N’hésitez pas à me contacter.
       </p>
 
-      <ul className="mt-12 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+      <ul className="mt-12 overflow-hidden rounded-2xl border border-line bg-surface">
         {contacts.map((c) => {
           const isExternal = c.href.startsWith("http");
           return (
-            <li key={c.label}>
+            <li key={c.label} className="border-b border-line last:border-b-0">
               <a
                 href={c.href}
                 {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
-                className="group flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:justify-between"
+                className="group flex flex-col gap-1 px-6 py-5 transition-colors hover:bg-background sm:flex-row sm:items-center sm:justify-between"
               >
-                <span className="text-sm text-zinc-500">{c.label}</span>
-                <span className="text-lg font-medium group-hover:underline">
-                  {c.value}
+                <span className="font-mono text-xs text-muted">// {c.label}</span>
+                <span className="text-lg font-medium group-hover:text-accent">
+                  {c.value} <span aria-hidden="true">↗</span>
                 </span>
               </a>
             </li>

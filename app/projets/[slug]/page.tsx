@@ -22,59 +22,86 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-24">
+    <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
       <Link
         href="/projets"
-        className="text-sm text-zinc-500 hover:text-black dark:hover:text-white"
+        className="font-mono text-sm text-muted transition-colors hover:text-accent"
       >
-        ← Tous les projets
+        ← tous les projets
       </Link>
 
-      <p className="mt-8 text-sm text-zinc-500">{project.category}</p>
-      <h1 className="mt-2 text-4xl font-bold">{project.title}</h1>
-      <p className="mt-4 text-lg text-zinc-700 dark:text-zinc-300">
+      <p className="mt-10 font-mono text-sm text-accent">{project.category}</p>
+      <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+        {project.title}
+      </h1>
+      <p className="mt-6 text-lg leading-relaxed text-muted">
         {project.summary}
       </p>
 
-      <dl className="mt-10 grid gap-6 sm:grid-cols-2">
-        <div>
-          <dt className="text-sm text-zinc-500">Rôle</dt>
-          <dd className="mt-1 font-medium">{project.role}</dd>
+      {/* Fiche du projet */}
+      <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <div className="bg-surface p-6">
+          <dt className="font-mono text-xs text-muted">// rôle</dt>
+          <dd className="mt-2 font-medium">{project.role}</dd>
         </div>
-        <div>
-          <dt className="text-sm text-zinc-500">Technologies</dt>
-          <dd className="mt-1 font-medium">{project.stack.join(", ")}</dd>
+        <div className="bg-surface p-6">
+          <dt className="font-mono text-xs text-muted">// technologies</dt>
+          <dd className="mt-3 flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md border border-line px-2 py-0.5 font-mono text-xs"
+              >
+                {tech}
+              </span>
+            ))}
+          </dd>
         </div>
       </dl>
 
       {project.highlights && (
-        <section className="mt-12">
+        <section className="mt-14">
           <h2 className="text-2xl font-bold">Fonctionnalités</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
+          <ul className="mt-6 space-y-3">
             {project.highlights.map((h) => (
-              <li key={h}>{h}</li>
+              <li key={h} className="flex gap-3">
+                <span className="font-mono text-accent" aria-hidden="true">
+                  ✓
+                </span>
+                <span>{h}</span>
+              </li>
             ))}
           </ul>
         </section>
       )}
 
       {(project.github || project.live) && (
-        <div className="mt-8 flex gap-4">
+        <div className="mt-12 flex flex-wrap gap-4">
           {project.live && (
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="underline">
-              Voir le site
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-accent px-6 py-3 font-medium text-background transition-opacity hover:opacity-85"
+            >
+              Voir le site ↗
             </a>
           )}
           {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="underline">
-              Code sur GitHub
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-accent"
+            >
+              Code sur GitHub ↗
             </a>
           )}
         </div>
       )}
 
-      <section className="mt-16 rounded-2xl border border-dashed border-zinc-300 p-6 text-zinc-500 dark:border-zinc-700">
-        Étude de cas à venir : contexte, objectifs, maquettes Figma et résultats.
+      <section className="mt-16 rounded-2xl border border-dashed border-line p-6 font-mono text-sm text-muted">
+        // étude de cas à venir : contexte, objectifs, maquettes Figma et résultats
       </section>
     </main>
   );

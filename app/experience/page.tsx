@@ -65,16 +65,25 @@ const formations: Item[] = [
 
 function Timeline({ items }: { items: Item[] }) {
   return (
-    <ol className="mt-6 space-y-8 border-l border-zinc-200 pl-6 dark:border-zinc-800">
+    <ol className="relative mt-10 space-y-10 border-l border-line pl-8">
       {items.map((item) => (
-        <li key={item.title + item.period}>
-          <p className="text-sm text-zinc-500">{item.period}</p>
-          <h3 className="mt-1 text-xl font-semibold">{item.title}</h3>
-          <p className="text-zinc-600 dark:text-zinc-400">{item.place}</p>
+        <li key={item.title + item.period} className="relative">
+          <span
+            aria-hidden="true"
+            className="absolute top-1.5 -left-[37px] h-3 w-3 rounded-full border-2 border-accent bg-background"
+          />
+          <p className="font-mono text-sm text-accent">{item.period}</p>
+          <h3 className="mt-2 text-xl font-semibold">{item.title}</h3>
+          <p className="text-muted">{item.place}</p>
           {item.details && (
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-zinc-700 dark:text-zinc-300">
+            <ul className="mt-4 space-y-2">
               {item.details.map((d) => (
-                <li key={d}>{d}</li>
+                <li key={d} className="flex gap-3 text-muted">
+                  <span className="font-mono text-accent" aria-hidden="true">
+                    →
+                  </span>
+                  <span>{d}</span>
+                </li>
               ))}
             </ul>
           )}
@@ -86,16 +95,21 @@ function Timeline({ items }: { items: Item[] }) {
 
 export default function ExperiencePage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-24">
-      <h1 className="text-4xl font-bold">Expérience</h1>
+    <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <p className="font-mono text-sm text-accent">
+        05 <span className="text-muted">— Parcours</span>
+      </p>
+      <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+        Expérience
+      </h1>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-bold">Parcours professionnel</h2>
+      <section className="mt-14">
+        <h2 className="font-mono text-sm text-muted">// parcours professionnel</h2>
         <Timeline items={experiences} />
       </section>
 
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold">Formation</h2>
+      <section className="mt-20">
+        <h2 className="font-mono text-sm text-muted">// formation</h2>
         <Timeline items={formations} />
       </section>
     </main>
