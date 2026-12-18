@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -32,6 +33,7 @@ const contacts = [
 export default function ContactPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <Reveal>
       <p className="font-mono text-sm text-accent">
         06 <span className="text-muted">— Contact</span>
       </p>
@@ -42,7 +44,9 @@ export default function ContactPage() {
         Je recherche une alternance en développement full stack. Une
         opportunité, une question&nbsp;? N’hésitez pas à me contacter.
       </p>
+      </Reveal>
 
+      <Reveal delay={0.15}>
       <ul className="mt-12 overflow-hidden rounded-2xl border border-line bg-surface">
         {contacts.map((c) => {
           const isExternal = c.href.startsWith("http");
@@ -62,6 +66,7 @@ export default function ContactPage() {
           );
         })}
       </ul>
+      </Reveal>
     </main>
   );
 }

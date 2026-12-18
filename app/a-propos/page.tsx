@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -18,14 +19,17 @@ const facts = [
 export default function AProposPage() {
   return (
     <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
+      <Reveal>
       <p className="font-mono text-sm text-accent">
         04 <span className="text-muted">— À propos</span>
       </p>
       <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
         À propos
       </h1>
+      </Reveal>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+        <Reveal delay={0.1}>
         <div className="space-y-5 text-lg leading-relaxed text-muted">
           <p>
             Je m’appelle <span className="text-foreground">Soheyl Izadi</span>,
@@ -62,9 +66,11 @@ export default function AProposPage() {
             , un outil qui m’aide dans ma recherche d’alternance.
           </p>
         </div>
+        </Reveal>
 
         {/* En bref */}
-        <aside className="h-fit rounded-2xl border border-line bg-surface p-6 lg:sticky lg:top-28">
+        <Reveal delay={0.2} className="h-fit lg:sticky lg:top-28">
+        <aside className="h-fit rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-mono text-sm text-accent">// en bref</h2>
           <dl className="mt-4 divide-y divide-line">
             {facts.map((f) => (
@@ -81,6 +87,7 @@ export default function AProposPage() {
             Me contacter
           </Link>
         </aside>
+        </Reveal>
       </div>
     </main>
   );

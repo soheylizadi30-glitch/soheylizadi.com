@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Projets",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function ProjetsPage() {
   return (
     <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
+      <Reveal>
       <p className="font-mono text-sm text-accent">
         02 <span className="text-muted">— Projets</span>
       </p>
@@ -19,13 +21,15 @@ export default function ProjetsPage() {
       <p className="mt-4 max-w-2xl text-lg text-muted">
         Une sélection de projets, du design sur Figma jusqu’à la mise en ligne.
       </p>
+      </Reveal>
 
       <ul className="mt-14 grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
           <li key={project.slug}>
+            <Reveal delay={i * 0.08} className="h-full">
             <Link
               href={`/projets/${project.slug}`}
-              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-7 transition-colors hover:border-accent"
+              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-7 transition duration-300 hover:border-accent motion-safe:hover:-translate-y-1"
             >
               <div className="flex items-center justify-between font-mono text-xs text-muted">
                 <span>{project.category}</span>
@@ -49,6 +53,7 @@ export default function ProjetsPage() {
                 voir le projet →
               </p>
             </Link>
+            </Reveal>
           </li>
         ))}
       </ul>

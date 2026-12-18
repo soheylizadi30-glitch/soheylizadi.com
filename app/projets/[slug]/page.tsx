@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProject } from "@/data/projects";
+import Reveal from "@/components/Reveal";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +31,7 @@ export default async function ProjectPage({ params }: Props) {
         ← tous les projets
       </Link>
 
+      <Reveal>
       <p className="mt-10 font-mono text-sm text-accent">{project.category}</p>
       <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
         {project.title}
@@ -37,8 +39,10 @@ export default async function ProjectPage({ params }: Props) {
       <p className="mt-6 text-lg leading-relaxed text-muted">
         {project.summary}
       </p>
+      </Reveal>
 
       {/* Fiche du projet */}
+      <Reveal delay={0.1}>
       <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
         <div className="bg-surface p-6">
           <dt className="font-mono text-xs text-muted">// rôle</dt>
@@ -58,8 +62,10 @@ export default async function ProjectPage({ params }: Props) {
           </dd>
         </div>
       </dl>
+      </Reveal>
 
       {project.highlights && (
+        <Reveal delay={0.15}>
         <section className="mt-14">
           <h2 className="text-2xl font-bold">Fonctionnalités</h2>
           <ul className="mt-6 space-y-3">
@@ -73,6 +79,7 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </ul>
         </section>
+        </Reveal>
       )}
 
       {(project.github || project.live) && (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Expérience",
@@ -68,6 +69,7 @@ function Timeline({ items }: { items: Item[] }) {
     <ol className="relative mt-10 space-y-10 border-l border-line pl-8">
       {items.map((item) => (
         <li key={item.title + item.period} className="relative">
+          <Reveal>
           <span
             aria-hidden="true"
             className="absolute top-1.5 -left-[37px] h-3 w-3 rounded-full border-2 border-accent bg-background"
@@ -87,6 +89,7 @@ function Timeline({ items }: { items: Item[] }) {
               ))}
             </ul>
           )}
+          </Reveal>
         </li>
       ))}
     </ol>
@@ -96,12 +99,14 @@ function Timeline({ items }: { items: Item[] }) {
 export default function ExperiencePage() {
   return (
     <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <Reveal>
       <p className="font-mono text-sm text-accent">
         05 <span className="text-muted">— Parcours</span>
       </p>
       <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
         Expérience
       </h1>
+      </Reveal>
 
       <section className="mt-14">
         <h2 className="font-mono text-sm text-muted">// parcours professionnel</h2>
