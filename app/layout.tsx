@@ -24,13 +24,19 @@ export const metadata: Metadata = {
     "Portfolio de Soheyl Izadi, développeur full stack basé à Montpellier, à la recherche d’une alternance.",
 };
 
+// Applique le thème avant l'affichage pour éviter un flash
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}>
         <Header />
         <div className="flex-1">{children}</div>
