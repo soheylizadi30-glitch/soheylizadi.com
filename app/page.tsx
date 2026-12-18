@@ -83,6 +83,13 @@ export default function Home() {
                 >
                   Me contacter
                 </Link>
+                <a
+                  href="/CV-Soheyl-Izadi.pdf"
+                  download
+                  className="rounded-full px-6 py-3 font-medium text-muted transition-colors hover:text-accent"
+                >
+                  Télécharger mon CV ↓
+                </a>
               </div>
             </Reveal>
           </div>

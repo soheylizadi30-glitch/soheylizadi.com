@@ -1,6 +1,6 @@
 const links = [
   { label: "E-mail", href: "mailto:soheylizadi30@gmail.com" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/soheil-izadi/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/soheyl-izadi/" },
   { label: "GitHub", href: "https://github.com/soheylizadi30-glitch" },
 ];
 

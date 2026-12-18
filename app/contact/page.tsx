@@ -20,13 +20,18 @@ const contacts = [
   },
   {
     label: "linkedin",
-    value: "linkedin.com/in/soheil-izadi",
-    href: "https://www.linkedin.com/in/soheil-izadi/",
+    value: "linkedin.com/in/soheyl-izadi",
+    href: "https://www.linkedin.com/in/soheyl-izadi/",
   },
   {
     label: "github",
     value: "github.com/soheylizadi30-glitch",
     href: "https://github.com/soheylizadi30-glitch",
+  },
+  {
+    label: "cv",
+    value: "Télécharger mon CV (PDF)",
+    href: "/CV-Soheyl-Izadi.pdf",
   },
 ];
 
@@ -55,6 +60,7 @@ export default function ContactPage() {
               <a
                 href={c.href}
                 {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
+                {...(c.href.endsWith(".pdf") && { download: true })}
                 className="group flex flex-col gap-1 px-6 py-5 transition-colors hover:bg-background sm:flex-row sm:items-center sm:justify-between"
               >
                 <span className="font-mono text-xs text-muted">// {c.label}</span>

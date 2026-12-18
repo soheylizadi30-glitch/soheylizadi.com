@@ -17,13 +17,13 @@ type Item = {
 const experiences: Item[] = [
   {
     period: "Mai 2026 — aujourd’hui",
-    title: "Employé (CDI étudiant)",
-    place: "Carrefour Drive",
+    title: "Équipier Drive (CDI étudiant)",
+    place: "Carrefour Drive · Montpellier",
   },
   {
     period: "Janv. 2025 — Mai 2026",
-    title: "Inventoriste (job étudiant)",
-    place: "RGIS",
+    title: "Agent d’inventaire (job étudiant)",
+    place: "RGIS · Montpellier",
   },
   {
     period: "Sept. 2023 — Avr. 2024",

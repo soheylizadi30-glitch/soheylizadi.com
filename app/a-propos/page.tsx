@@ -12,7 +12,7 @@ const facts = [
   { label: "localisation", value: "Montpellier" },
   { label: "expérience", value: "3 ans en entreprise" },
   { label: "diplôme", value: "Licence en informatique" },
-  { label: "langues", value: "Persan, français (B2), anglais" },
+  { label: "langues", value: "Persan et azéri (maternelles), français (B2), anglais (B2)" },
   { label: "objectif", value: "Alternance full stack" },
 ];
 
@@ -86,6 +86,13 @@ export default function AProposPage() {
           >
             Me contacter
           </Link>
+          <a
+            href="/CV-Soheyl-Izadi.pdf"
+            download
+            className="mt-3 block rounded-full border border-line px-5 py-3 text-center font-medium transition-colors hover:border-accent"
+          >
+            Télécharger mon CV ↓
+          </a>
         </aside>
         </Reveal>
       </div>
